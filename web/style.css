@@ -1,0 +1,96 @@
+:root {
+  --bg: #0f1720;
+  --panel: #18222e;
+  --line: #2a3644;
+  --text: #e6edf3;
+  --muted: #93a1b0;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --warn: #eab308;
+  --err: #ef4444;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; min-height: 34px;
+}
+button:hover, select:hover { border-color: #3d4b5c; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+
+/* Login */
+#login { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+#login-form {
+  width: min(360px, 100%); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 28px; display: grid; gap: 10px;
+}
+#login h1 { margin: 0; font-size: 22px; }
+.sub { margin: 0 0 8px; color: var(--muted); }
+#login input {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+}
+#login button[type="submit"] {
+  background: var(--accent); border-color: var(--accent); font-weight: 600; padding: 10px;
+}
+#login button:disabled { opacity: .6; cursor: wait; }
+.err { color: var(--err); min-height: 1.4em; margin: 0; }
+
+/* Viewer */
+#viewer { height: 100%; display: flex; flex-direction: column; }
+#bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+.status { font-size: 13px; padding: 4px 8px; border-radius: 999px; background: var(--bg); }
+.status::before { content: "●"; margin-right: 6px; color: var(--muted); }
+.status[data-kind="ok"]::before { color: var(--ok); }
+.status[data-kind="wait"]::before { color: var(--warn); }
+.status[data-kind="err"]::before { color: var(--err); }
+.stats { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.menu-wrap { position: relative; }
+.menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 10; min-width: 230px;
+  display: grid; gap: 2px; padding: 4px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #0008;
+}
+.menu button { border: 0; text-align: left; background: transparent; }
+.menu button:hover { background: var(--bg); }
+
+#stage {
+  flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; background: #000;
+}
+#screen { display: block; touch-action: none; cursor: default; outline: none;
+  image-rendering: auto; background: #000; }
+
+/* Campo invisível que abre o teclado do celular */
+#kbd { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0;
+  border: 0; padding: 0; font-size: 16px; }
+
+dialog {
+  width: min(520px, calc(100% - 24px)); background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+}
+dialog::backdrop { background: #000a; }
+dialog h2 { margin: 0 0 4px; font-size: 18px; }
+dialog p { margin: 0 0 12px; color: var(--muted); }
+dialog textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; resize: vertical;
+}
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.actions button[value="send"] { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .stats { display: none; }
+  #bar button, #bar select { padding: 6px 8px; font-size: 14px; }
+}
